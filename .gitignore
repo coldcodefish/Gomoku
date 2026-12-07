@@ -1,13 +1,6 @@
-# 数据文件：原始压缩包与中间结果都不入库
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-*.gz
-*.parquet
-*.feather
-*.pkl
-*.joblib
+# 数据文件：训练文件不入库
+models/
+
 
 # Python
 __pycache__/
@@ -34,8 +27,4 @@ desktop.ini
 # 临时输出
 *.log
 *.tmp
-results/figures/*.tmp
-
-# 报告排版本地工具（硬编码报告目录，仅本机使用）
-src/replace_report_figures.py
-src/reinsert_report_figures.py
+results/*.tmp

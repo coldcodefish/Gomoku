@@ -5,7 +5,6 @@ DQN 五子棋 AI 训练脚本（PyTorch 实现，15×15 棋盘）
   阶段2 - DQN 强化学习微调：在预训练基础上自我对弈优化
 训练完成后生成 dqn_model.pt
 """
-import os
 import time
 import random
 import numpy as np
@@ -22,7 +21,7 @@ from .ai_rating import (
 )
 from . import ai_negamax
 
-SAVE_PATH = os.path.join(os.path.dirname(__file__), 'dqn_model.pt')
+SAVE_PATH = '../models'+'/dqn_model.pt'
 
 # 模仿学习超参数
 IMIT_GAMES = 200
