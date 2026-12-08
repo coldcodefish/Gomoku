@@ -1,7 +1,7 @@
 """
 五子棋算法两两对弈锦标赛
-4 个算法，每对执黑 50 局 + 执白 50 局，共 600 局
-记录每局：获胜方、用时、黑白落子数 → tournament_results.json
+5 个算法两两配对，每组执黑 50 局 + 执白 50 局，共 1000 局
+记录每局：获胜方、用时、黑白落子数 → results/tournament_results.json
 支持断点续跑（读取已有结果跳过已完成局）
 """
 import time
@@ -9,7 +9,8 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 
 from AI import ai_rating, ai_random, ai_negamax, ai_mcts, ai_dqn
 
@@ -28,7 +29,7 @@ ALGORITHMS = {
     "DQN":    ai_dqn.get_best_move,
 }
 
-RESULTS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tournament_results.json")
+RESULTS_FILE = os.path.join(ROOT, "results", "tournament_results.json")
 
 
 def check_win(board, row, col, color):

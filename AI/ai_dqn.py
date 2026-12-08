@@ -44,7 +44,8 @@ def _get_net():
         _global_net = DQNNet().to(_global_device)
         _global_net.eval()
 
-        model_path = os.path.join(os.path.dirname(__file__), 'dqn_model.pt')
+        project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        model_path = os.path.join(project_root, 'models', 'dqn_model.pt')
         if os.path.exists(model_path):
             state = torch.load(model_path, map_location=_global_device, weights_only=True)
             _global_net.load_state_dict(state)

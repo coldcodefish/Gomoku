@@ -89,7 +89,7 @@ class BottomWidget(QWidget):
         btn_layout.setSpacing(20)
         btn_layout.setAlignment(Qt.AlignCenter) # type: ignore
 
-        self.btn_start = QPushButton("开始游戏/继续")
+        self.btn_start = QPushButton("开始游戏")
         self.btn_reset = QPushButton("重新开始(初始化)")
         for btn in (self.btn_start, self.btn_reset):
             btn.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed) # type: ignore

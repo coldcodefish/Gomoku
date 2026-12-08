@@ -1,15 +1,18 @@
+from pathlib import Path
+
 from PySide6.QtWidgets import QMainWindow, QWidget, QVBoxLayout
-from PySide6.QtGui import QFont, QIcon
+from PySide6.QtGui import QFont, QIcon, QGuiApplication
+
 from .board import ChessBoard
 from .button import BottomWidget
-from PySide6.QtGui import QGuiApplication
 
 class MainWindow(QMainWindow):
     """主窗口：组装棋盘和底部控制区，连接信号"""
     def __init__(self):
         super().__init__()
         self.setWindowTitle("AI 五子棋")
-        self.setWindowIcon(QIcon("src/main_ico.ico"))
+        icon_path = Path(__file__).resolve().parents[1] / "asset" / "image" / "main_ico.ico"
+        self.setWindowIcon(QIcon(str(icon_path)))
 
         self.resize(1000, 780)
         self.setMinimumSize(800, 780)

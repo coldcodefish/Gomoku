@@ -1,7 +1,3 @@
-# 数据文件：训练文件不入库
-models/
-
-
 # Python
 __pycache__/
 *.py[cod]

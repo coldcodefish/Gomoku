@@ -20,8 +20,7 @@ class ChessBoard(QWidget):
         self.game_over = False
         self.game_started = False
         # role 字典：值为 "player" 或算法名称
-        self.role = {BLACK: "player", WHITE: "评分算法"}
-        self.move_history = []
+        self.role = {BLACK: "player", WHITE: "贪心评分(AI)"}
         self.winner = None
 
         self.ai_timer = QTimer(self)
@@ -39,7 +38,6 @@ class ChessBoard(QWidget):
         self.role[BLACK] = black_role
         self.role[WHITE] = white_role
         self.board = [[EMPTY] * BOARD_SIZE for _ in range(BOARD_SIZE)]
-        self.move_history = []
         self.current_player = BLACK
         self.game_over = False
         self.game_started = True
@@ -53,7 +51,6 @@ class ChessBoard(QWidget):
     def reset_board(self):
         """重置棋盘到未开始状态"""
         self.board = [[EMPTY] * BOARD_SIZE for _ in range(BOARD_SIZE)]
-        self.move_history = []
         self.current_player = BLACK
         self.game_over = False
         self.game_started = False
@@ -165,7 +162,6 @@ class ChessBoard(QWidget):
             return
 
         self.board[row][col] = color
-        self.move_history.append((row, col, color))
         self.update()
 
         # 检查胜利

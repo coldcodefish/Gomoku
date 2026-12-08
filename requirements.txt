@@ -1,4 +1,5 @@
-PySide6 
-numpy 
-pytorch 
+PySide6
+numpy
+torch
 numba
+matplotlib

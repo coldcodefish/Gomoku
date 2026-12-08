@@ -349,13 +349,6 @@ def _simulate(board, ai_color, player_color, cand_r, cand_c, cand_count, max_ste
 
 # ==================== Python 层包装函数 ====================
 
-def get_nearby_moves(board):
-    """返回附近空位列表 [(r,c), ...]"""
-    nb = np.asarray(board, dtype=np.int8)
-    moves_r, moves_c, count = _get_nearby_moves(nb)
-    return [(int(moves_r[i]), int(moves_c[i])) for i in range(count)]
-
-
 def get_candidate_moves(board, ai_color, player_color):
     """生成候选走法：综合进攻和防守评分，取 TOP_K"""
     nb = np.asarray(board, dtype=np.int8)
@@ -381,12 +374,6 @@ def get_forced_defense(board, player_color):
     if r >= 0:
         return (r, c)
     return None
-
-
-def check_win(board, row, col, color):
-    """胜负判定（兼容外部调用）"""
-    nb = np.asarray(board, dtype=np.int8)
-    return _check_win(nb, row, col, color)
 
 
 # ==================== MCTS 节点 ====================

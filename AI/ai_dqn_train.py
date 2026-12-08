@@ -6,6 +6,7 @@ DQN 五子棋 AI 训练脚本（PyTorch 实现，15×15 棋盘）
 训练完成后生成 dqn_model.pt
 """
 import time
+import os
 import random
 import numpy as np
 from collections import deque
@@ -21,7 +22,9 @@ from .ai_rating import (
 )
 from . import ai_negamax
 
-SAVE_PATH = '../models'+'/dqn_model.pt'
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SAVE_PATH = os.path.join(PROJECT_ROOT, 'models', 'dqn_model.pt')
+os.makedirs(os.path.dirname(SAVE_PATH), exist_ok=True)
 
 # 模仿学习超参数
 IMIT_GAMES = 200
